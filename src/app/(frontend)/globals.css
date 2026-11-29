@@ -186,6 +186,14 @@
   }
 }
 
+/* Narrow reading column ([...slug] page, data-narrow): blocks each open their own
+   .container; inside the column, let them fill it instead of widening. Unlayered on
+   purpose: Tailwind drops it from @layer utilities, and it must beat .container. */
+[data-narrow] .container {
+  max-width: none;
+  padding-inline: 0;
+}
+
 :root {
   --background: var(--neutral-white);
   --foreground: var(--neutral-darker);

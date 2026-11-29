@@ -182,7 +182,17 @@ export default async function Page({ params: paramsPromise }: Args) {
           'about-us/mission',
           'members/new-york-state',
         ].includes(slug) && <PageTOC />}
-        <RenderBlocks blocks={layout} />
+        {/* Prose-heavy pages: every block shares the hero's 48rem reading column so
+            text, media and tables line up (globals.css flattens nested containers). */}
+        {['about-us/mission', 'donate'].includes(slug) ? (
+          <div className="container" data-narrow>
+            <div className="max-w-[48rem]">
+              <RenderBlocks blocks={layout} />
+            </div>
+          </div>
+        ) : (
+          <RenderBlocks blocks={layout} />
+        )}
       </div>
     </article>
   )
