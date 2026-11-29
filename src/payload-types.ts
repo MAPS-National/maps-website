@@ -268,6 +268,14 @@ export interface Page {
   };
   publishedAt?: string | null;
   /**
+   * Sticky "On this page" list on the right at wide screens. Needs 3+ section (H2) headings.
+   */
+  showTableOfContents?: boolean | null;
+  /**
+   * Fit every block to one readable text width, aligned with the hero. For prose-heavy pages.
+   */
+  narrowLayout?: boolean | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -2312,6 +2320,8 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
+  showTableOfContents?: T;
+  narrowLayout?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;

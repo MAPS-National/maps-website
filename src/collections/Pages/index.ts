@@ -113,6 +113,27 @@ export const Pages: CollectionConfig<'pages'> = {
         position: 'sidebar',
       },
     },
+    {
+      name: 'showTableOfContents',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Sticky "On this page" list on the right at wide screens. Needs 3+ section (H2) headings.',
+      },
+    },
+    {
+      name: 'narrowLayout',
+      label: 'Narrow reading column',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Fit every block to one readable text width, aligned with the hero. For prose-heavy pages.',
+      },
+    },
     // Allow `/` in slugs so pages can mirror the source site's folder URLs
     // (e.g. "about-us/board-leadership"), served by the catch-all route. Same as
     // the default slugify, only the slash is preserved.

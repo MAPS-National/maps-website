@@ -15,12 +15,12 @@ const slugify = (s: string): string =>
 type Item = { id: string; text: string }
 
 /**
- * Sticky left-rail table of contents for long content pages. On mount it scans
- * the page's content wrapper ([data-toc-content]) for section headings (h2),
- * scroll-spies them, and renders only when there are at least three — short
- * pages get nothing. It flags the wrapper active so globals.css reserves a left
- * rail at xl+ (content shifts right); below xl the rail is hidden and content
- * stays full-width. IDs are assigned to anchorless headings so the links work.
+ * Sticky right-rail table of contents, opted into per page (Pages
+ * `showTableOfContents`). On mount it scans the page's content column
+ * ([data-toc-content]) for section headings (h2), scroll-spies them, and renders
+ * only when there are at least three. It sits in flow beside the column (the page
+ * template's flex row), so it never shifts content off the hero's left edge; below
+ * xl it is hidden. IDs are assigned to anchorless headings so the links work.
  */
 export const PageTOC: React.FC = () => {
   const [items, setItems] = useState<Item[]>([])
@@ -48,7 +48,6 @@ export const PageTOC: React.FC = () => {
     // only run in an effect — not during render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setItems(list)
-    content.setAttribute('data-toc-active', 'true')
 
     // Active section = the last heading scrolled above the upper third of the
     // viewport. A throttled scroll listener keeps it current at every position
@@ -73,23 +72,16 @@ export const PageTOC: React.FC = () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(raf)
-      content.removeAttribute('data-toc-active')
     }
   }, [])
 
   if (items.length < 3) return null
 
-  // Sit in the reserved left gutter of [data-toc-content] (absolute, so it
-  // starts below the hero), with the nav itself sticky as the page scrolls.
+  // In-flow rail column (full column height, so the nav can stick while the
+  // page scrolls), starting level with the first block.
   return (
-    <div
-      className="pointer-events-none absolute left-0 top-0 hidden h-full w-60 xl:block"
-      aria-hidden={false}
-    >
-      <nav
-        aria-label="On this page"
-        className="pointer-events-auto sticky top-28 px-6"
-      >
+    <aside className="my-16 hidden w-60 shrink-0 xl:block">
+      <nav aria-label="On this page" className="sticky top-28">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-content-secondary">
           On this page
         </p>
@@ -111,6 +103,6 @@ export const PageTOC: React.FC = () => {
           ))}
         </ul>
       </nav>
-    </div>
+    </aside>
   )
 }
