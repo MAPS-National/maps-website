@@ -784,6 +784,7 @@ const missionSlice: PageSlice = async (payload) => {
       slug: 'about-us/mission',
       title: 'Mission',
       _status: 'published',
+      narrowLayout: true,
       hero: {
         type: 'lowImpact',
         eyebrow: 'About Us',
@@ -1002,6 +1003,7 @@ const donateSlice: PageSlice = async (payload) => {
       slug: 'donate',
       title: 'Donate',
       _status: 'published',
+      narrowLayout: true,
       hero: {
         type: 'lowImpact',
         eyebrow: 'Support MAPS',
@@ -1482,6 +1484,7 @@ const joinSlice: PageSlice = async (_payload) => {
       slug: 'join',
       title: 'Join',
       _status: 'published',
+      showTableOfContents: true,
       hero: {
         type: 'lowImpact',
         eyebrow: 'Belong',
@@ -3104,6 +3107,7 @@ const careerSupportSlice: PageSlice = async (payload) => {
       slug: 'programs/career-support',
       title: 'Career Support',
       _status: 'published',
+      showTableOfContents: true,
       hero: {
         type: 'lowImpact',
         eyebrow: 'Empower',
