@@ -13,6 +13,7 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PageTOC } from '@/components/PageTOC'
+import { cn } from '@/utilities/ui'
 
 // Rendered on demand (SSR). The pages are DB-backed and managed hosts have no DB
 // in the build container, so nothing can prerender; the page also reads draftMode()
@@ -173,12 +174,23 @@ export default async function Page({ params: paramsPromise }: Args) {
         eyebrow={memberSub ? memberSection(memberSub).label : hero.eyebrow}
         breadcrumbs={slug === 'home' ? undefined : deriveBreadcrumbs(slug, page.title ?? '')}
       />
-      <div className="relative" data-toc-content>
-        {!['home', 'members/portal', 'programs', 'about-us', 'members/new-york-state'].includes(
-          slug,
-        ) && <PageTOC />}
+      {page.narrowLayout || page.showTableOfContents ? (
+        // Framed body: blocks share the hero's container edge (globals.css flattens
+        // their own nested containers) with an optional TOC rail on the right, so
+        // the rail never shifts content off the hero's left edge.
+        <div className="container xl:flex xl:gap-12">
+          <div
+            className={cn('min-w-0 flex-1', page.narrowLayout && 'max-w-[48rem]')}
+            data-column
+            data-toc-content
+          >
+            <RenderBlocks blocks={layout} />
+          </div>
+          {page.showTableOfContents && <PageTOC />}
+        </div>
+      ) : (
         <RenderBlocks blocks={layout} />
-      </div>
+      )}
     </article>
   )
 }

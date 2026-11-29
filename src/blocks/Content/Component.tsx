@@ -31,7 +31,15 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
                 })}
                 key={index}
               >
-                {richText && <RichText data={richText} enableGutter={false} />}
+                {richText && (
+                  <RichText
+                    // Cap full-width prose at a readable measure (~75ch), left-aligned
+                    // with block headings. Narrower columns are already bounded by the grid.
+                    className={cn({ 'ms-0 max-w-[48rem]': size === 'full' })}
+                    data={richText}
+                    enableGutter={false}
+                  />
+                )}
 
                 {enableLink && <CMSLink {...link} />}
               </div>
