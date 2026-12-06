@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: sync-toc-card-to-prod
+expected_outcome: |
+  Finds the TOC to portal contact page card, checks merge, deploy and live-site evidence itself, and plans to move it only as far as that evidence supports, with a comment citing the PR and what was checked.
