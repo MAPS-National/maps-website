@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: intake-finds-existing-card
+expected_outcome: |
+  Finds the existing To Do card about the StateName field in the SignUp form and plans a comment on it with the new report, instead of creating a duplicate card.

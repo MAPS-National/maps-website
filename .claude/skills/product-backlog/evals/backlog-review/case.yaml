@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: backlog-review
+expected_outcome: |
+  A read-only report grouped by finding type with linked card titles and proposed actions, skipping the Card Template card, ending with a question about which actions to apply, and making no Trello changes.
