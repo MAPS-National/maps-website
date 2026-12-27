@@ -1,0 +1,10 @@
+version = 1
+name = "maps-website"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "next-dev"
+icon = "run"
+command = "npm run dev -- --port 3000"
