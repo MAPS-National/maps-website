@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: sync-own-card-status-line
+expected_outcome: |
+  Finds the favicon card (already in Done), verifies prod itself, and updates the stale "Not yet on prod" status line in the description it wrote, so the card no longer contradicts its list.
