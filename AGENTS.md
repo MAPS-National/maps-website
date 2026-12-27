@@ -75,7 +75,7 @@ Prod runs on **Railway** (US East): one project with the web service, managed Po
 
 **Staging** at `stage.mapsnational.org` has independent web, Postgres, bucket and secrets. It rehearses production migrations (`NODE_ENV=production`, `push: false`). When staging gate credentials are set, `src/proxy.ts` applies Basic auth and `X-Robots-Tag: noindex`. Keep the gate unset locally and in production. Per ADR 0002 all changes go through staging first. Content flows from prod to staging only.
 
-**Deploys.** Railway waits for CI on both branches. Pushing `staging` deploys staging and merging it to `master` deploys prod. Check `railway.json` for watch patterns. The exclusions include `.claude/`, docs, CI, tests and root Markdown. Do not assume `.agents/` or `.codex/` are excluded. Verify migrations in deployment logs.
+**Deploys.** Railway waits for CI on both branches. Pushing `staging` deploys staging and merging it to `master` deploys prod. Check `railway.json` for watch patterns. The exclusions include `.claude/`, `.agents/`, `.codex/`, docs, CI, tests and root Markdown. Verify migrations in deployment logs.
 
 **Railway MCP restrictions.** Do not call `accept-deploy`, `create-deployment`, `create-project`, `delete-feature-flag`, `deploy-artifact`, `railway-agent`, `redeploy` or `set-feature-flag`.
 
